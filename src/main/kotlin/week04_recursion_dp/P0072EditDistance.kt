@@ -26,7 +26,41 @@ package week04_recursion_dp
  *                                  )
  */
 class P0072EditDistance {
-    fun minDistance(word1: String, word2: String): Int {
-        TODO("Your solution here")
+   fun minDistance(word1: String, word2: String): Int {
+        val m = word1.length
+        val n = word2.length
+
+        // 1. Declare 2D DP array of size (m + 1) x (n + 1)
+        val dp = Array(m + 1) { IntArray(n + 1) }
+
+        // 2. Initialize base cases (first column and first row)
+        for (i in 0..m) {
+            dp[i][0] = i
+        }
+        for (j in 0..n) {
+            dp[0][j] = j
+        }
+
+        // 3. Fill the DP table
+        for (i in 1..m) {
+            for (j in 1..n) {
+                // TODO: Compare word1[i - 1] and word2[j - 1]
+                // Hint: Use minOf(a, b, c) in Kotlin for the 3-way minimum
+
+                if(word1[i-1] == word2[j-1]) {
+                    dp[i][j] = dp[i-1][j-1]
+
+                }
+                else
+                {
+                    dp[i][j] = 1 + minOf(dp[i][j-1], dp[i-1][j], dp[i-1][j-1])
+                }
+
+            }
+        }
+
+        // 4. Return bottom-right cell
+        return dp[m][n]
     }
+
 }
