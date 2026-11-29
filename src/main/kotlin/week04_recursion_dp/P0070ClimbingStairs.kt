@@ -17,6 +17,27 @@ package week04_recursion_dp
  */
 class P0070ClimbingStairs {
     fun climbStairs(n: Int): Int {
-        TODO("Your solution here")
+
+
+        if(n <= 2)
+            return  n
+
+
+        // 1. Define DP array of size n + 1
+        val dp = IntArray(n + 1)
+
+
+        dp[1] = 1
+        dp[2] = 2
+
+
+        for (i in 3..n) {
+            dp[i] = dp[i - 1] + dp[i - 2]
+        }
+
+
+
+
+        return dp[n]
     }
 }
