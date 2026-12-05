@@ -22,6 +22,25 @@ package week04_recursion_dp
  */
 class P0322CoinChange {
     fun coinChange(coins: IntArray, amount: Int): Int {
-        TODO("Your solution here")
+        if (amount == 0) return 0
+        if (coins.isEmpty()) return -1
+
+        // Size is amount + 1, filled with a placeholder larger than any valid answer
+        val max = amount + 1
+        val dp = IntArray(amount + 1) { max }
+        dp[0] = 0
+
+        // Outer loop: solve for every sub-amount from 1 to amount
+        for (a in 1..amount) {
+            // Inner loop: try every coin denomination
+            for (coin in coins) {
+                if (coin <= a) {
+                    dp[a] = minOf(dp[a], dp[a - coin] + 1)
+                }
+            }
+        }
+
+        // If dp[amount] was never updated, the amount is impossible to make
+        return if (dp[amount] > amount) -1 else dp[amount]
     }
 }

@@ -1,5 +1,7 @@
 package week04_recursion_dp
 
+import kotlin.math.max
+
 /*
  * Problem: 1143. Longest Common Subsequence (LeetCode)
  *
@@ -22,6 +24,40 @@ package week04_recursion_dp
  */
 class P1143LongestCommonSubsequence {
     fun longestCommonSubsequence(text1: String, text2: String): Int {
-        TODO("Your solution here")
+        val m = text1.length
+        val n = text2.length
+
+
+        // 1. Declare 2D DP array of size (m + 1) x (n + 1)
+        val dp = Array(m + 1) { IntArray(n + 1) }
+
+
+
+//        *   If text1[i] == text2[j]:  dp[i][j] = dp[i-1][j-1] + 1
+//        *   Else:                      dp[i][j] = max(dp[i-1][j], dp[i][j-1])
+        // 3. Fill the DP table
+        for (i in 1..m) {
+            for (j in 1..n) {
+                // TODO: Compare word1[i - 1] and word2[j - 1]
+                // Hint: Use minOf(a, b, c) in Kotlin for the 3-way minimum
+
+
+                if(text1[i-1] == text2[j-1]) {
+                    dp[i][j] = dp[i-1][j-1] + 1
+
+
+                }
+                else
+                {
+                    dp[i][j] = max(dp[i-1][j], dp[i][j-1])
+                }
+
+
+            }
+        }
+
+
+        // 4. Return bottom-right cell
+        return dp[m][n]
     }
 }

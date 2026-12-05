@@ -19,6 +19,23 @@ package week04_recursion_dp
  */
 class P0300LongestIncreasingSubsequence {
     fun lengthOfLIS(nums: IntArray): Int {
-        TODO("Your solution here")
+
+        if (nums.isEmpty())
+            return 0
+        val n = nums.count()
+
+        val dp = IntArray(n) { 1 }
+        var maxLen = 1
+
+        for (i in 1 until n) {
+            for (j in 0 until i) {
+                if (nums[j] < nums[i]) {
+                    dp[i] = maxOf(dp[i], dp[j] + 1)
+                }
+            }
+            maxLen = maxOf(maxLen, dp[i])
+        }
+
+        return maxLen
     }
 }

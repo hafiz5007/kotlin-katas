@@ -1,5 +1,7 @@
 package week04_recursion_dp
 
+import kotlin.math.max
+
 /*
  * Problem: 198. House Robber (LeetCode)
  *
@@ -22,6 +24,34 @@ package week04_recursion_dp
  */
 class P0198HouseRobber {
     fun rob(nums: IntArray): Int {
-        TODO("Your solution here")
+
+
+        if (nums.isEmpty())
+            return 0
+
+
+        var n = nums.count()
+        if(n == 1)
+            return nums[0]
+
+
+        // 1. Define DP array of size n + 1
+        val dp = IntArray(nums.count() + 1)
+
+
+        dp[0] = nums[0]
+        dp[1] = max(nums[0],nums[1])
+
+
+        for (i in 2..n-1 ) {
+            dp[i] = max(dp[i-1], dp[i-2] + nums[i])
+        }
+
+
+
+
+        return dp[n-1]
+
+
     }
 }

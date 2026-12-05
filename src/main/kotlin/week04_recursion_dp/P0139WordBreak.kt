@@ -20,6 +20,26 @@ package week04_recursion_dp
  */
 class P0139WordBreak {
     fun wordBreak(s: String, wordDict: List<String>): Boolean {
-        TODO("Your solution here")
+        if (s.isEmpty() || wordDict.isEmpty()) return false
+
+        // Convert to a HashSet for O(1) instant word lookups
+        val wordSet = wordDict.toSet()
+        val n = s.length
+
+        // dp[i] represents whether s[0 until i] can be segmented
+        val dp = BooleanArray(n + 1)
+        dp[0] = true // Empty string base case
+
+        for (i in 1..n) {
+            for (j in 0 until i) {
+                // If prefix up to j is valid AND the remaining slice j..i is a word
+                if (dp[j] && s.substring(j, i) in wordSet) {
+                    dp[i] = true
+                    break // No need to check other split points for this i
+                }
+            }
+        }
+
+        return dp[n]
     }
 }
